@@ -1,0 +1,99 @@
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0f;
+  --surface:#13131a;
+  --surface2:#1c1c27;
+  --border:#2a2a3d;
+  --accent:#c8ff3e;
+  --accent2:#ff6b6b;
+  --accent3:#6b9fff;
+  --text:#f0f0f8;
+  --muted:#7070a0;
+  --card-radius:16px;
+}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Syne',sans-serif}
+
+.app{max-width:900px;margin:0 auto;padding:2rem 1.5rem 4rem}
+
+.header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.logo{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;letter-spacing:-0.03em}
+.logo span{color:var(--accent)}
+.tagline{font-size:0.8rem;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase}
+
+.layout{display:grid;grid-template-columns:1fr 1.4fr;gap:1.5rem}
+@media(max-width:640px){.layout{grid-template-columns:1fr}}
+
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--card-radius);padding:1.5rem}
+.panel-title{font-size:0.7rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1.25rem}
+
+/* Friends */
+.friend-list{display:flex;flex-direction:column;gap:8px;margin-bottom:1rem}
+.friend-row{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--surface2);border-radius:10px;border:1px solid var(--border)}
+.avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:0.8rem;flex-shrink:0}
+.friend-name{flex:1;font-size:0.9rem}
+.remove-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.1rem;line-height:1;padding:2px 6px;border-radius:6px;transition:color 0.15s,background 0.15s}
+.remove-btn:hover{color:var(--accent2);background:rgba(255,107,107,0.1)}
+
+.add-row{display:flex;gap:8px}
+input[type=text],input[type=number],select{
+  background:var(--surface2);border:1px solid var(--border);color:var(--text);
+  padding:9px 12px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.9rem;
+  outline:none;transition:border-color 0.15s;width:100%
+}
+input:focus,select:focus{border-color:var(--accent)}
+select option{background:var(--surface2)}
+
+.btn{padding:9px 16px;border-radius:10px;border:none;cursor:pointer;font-family:'Syne',sans-serif;font-weight:600;font-size:0.85rem;transition:all 0.15s;letter-spacing:0.02em}
+.btn-accent{background:var(--accent);color:#0a0a0f}
+.btn-accent:hover{background:#d8ff5e;transform:translateY(-1px)}
+.btn-ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-sm{padding:6px 12px;font-size:0.78rem}
+
+/* Expenses */
+.expense-list{display:flex;flex-direction:column;gap:10px;margin-bottom:1rem;max-height:320px;overflow-y:auto}
+.expense-list::-webkit-scrollbar{width:4px}
+.expense-list::-webkit-scrollbar-track{background:transparent}
+.expense-list::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+
+.expense-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.expense-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.expense-name{font-weight:500;font-size:0.9rem}
+.expense-amount{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;color:var(--accent)}
+.expense-meta{font-size:0.75rem;color:var(--muted)}
+.expense-split-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.split-tag{font-size:0.68rem;padding:2px 8px;border-radius:20px;background:rgba(107,159,255,0.15);color:var(--accent3);border:1px solid rgba(107,159,255,0.2)}
+
+.add-expense-form{display:flex;flex-direction:column;gap:10px;padding:14px;background:rgba(200,255,62,0.04);border:1px dashed rgba(200,255,62,0.25);border-radius:12px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.checkbox-group{display:flex;flex-wrap:wrap;gap:6px}
+.cb-label{display:flex;align-items:center;gap:5px;font-size:0.8rem;cursor:pointer;padding:4px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;transition:all 0.15s;user-select:none}
+.cb-label:has(input:checked){border-color:var(--accent3);background:rgba(107,159,255,0.1);color:var(--accent3)}
+.cb-label input{display:none}
+.form-label{font-size:0.72rem;color:var(--muted);margin-bottom:3px;text-transform:uppercase;letter-spacing:0.06em}
+
+/* Settlement */
+.settlement-section{margin-top:1.5rem}
+.settlement-card{padding:12px 14px;border-radius:12px;display:flex;align-items:center;gap:12px;margin-bottom:8px;background:var(--surface2);border:1px solid var(--border)}
+.settle-arrow{font-size:1.2rem}
+.settle-text{flex:1;font-size:0.88rem}
+.settle-text strong{font-family:'Syne',sans-serif;font-size:1rem}
+.settle-amount{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:var(--accent2)}
+.settle-btn{padding:5px 12px;font-size:0.75rem}
+
+/* Summary bar */
+.summary-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:1.5rem}
+.stat-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.stat-val{font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;color:var(--accent)}
+.stat-lbl{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-top:2px}
+
+.empty-state{text-align:center;padding:2rem;color:var(--muted);font-size:0.88rem}
+.empty-icon{font-size:2rem;margin-bottom:8px;opacity:0.5}
+
+.toggle-form-btn{width:100%;border:1px dashed var(--border);background:transparent;color:var(--muted);border-radius:10px;padding:10px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.85rem;transition:all 0.15s}
+.toggle-form-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+.section-sep{border:none;border-top:1px solid var(--border);margin:1.25rem 0}
+
+.paid-badge{font-size:0.68rem;padding:2px 7px;border-radius:20px;background:rgba(200,255,62,0.12);color:var(--accent);border:1px solid rgba(200,255,62,0.25)}
